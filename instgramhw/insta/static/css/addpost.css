@@ -1,0 +1,61 @@
+/* Center the form on page */
+.proform {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+}
+
+/* Form container */
+.fm {
+    width: 100%;
+    max-width: 450px;
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+/* Caption textarea */
+.form-control1 {
+    width: 100%;
+    min-height: 90px;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    resize: none;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+/* Image & video input */
+.form-control2,
+.form-control3 {
+    width: 100%;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+/* Submit button */
+.fm input[type="submit"] {
+    width: 100%;
+    background: #0095f6;
+    color: #fff;
+    border: none;
+    padding: 10px;
+    font-size: 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+/* Hover effect */
+.fm input[type="submit"]:hover {
+    background: #0077cc;
+}
+
+/* Remove ugly focus outline */
+.fm input:focus,
+.fm textarea:focus {
+    outline: none;
+    border-color: #0095f6;
+}

@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{%load static%}
+{% load widget_tweaks %}
+{% block title %}
+
+{% endblock title %}
+
+{% block body_class %}home-page{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/addpost.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="proform">
+    <form action="" class="fm" method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        {% render_field form.caption class="form-control1" placeholder="Caption" %}
+        <h6>Upload Image or Video....</h6>
+        <h6>IMGE:</h6>
+        {% render_field form.image class="form-control2" %}
+        <h6>VIDEO:</h6>
+        {% render_field form.video class="form-control3" %}
+        <input type="submit" value="Submit" class="6">
+
+    </form>
+</div>
+
+{% endblock %}
+{% block extra_js %}
+
+{% endblock %}

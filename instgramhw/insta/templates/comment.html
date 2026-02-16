@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home{% endblock title %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock extra_css %}
+
+{% block content %}
+
+<div class="post-card">
+
+    <div class="post-header">
+        <img src="{{ post.user.profile.profile_pic.url }}" class="avatar">
+        <strong>{{ post.user.username }}</strong>
+        <span class="time">{{ post.created_at }}</span>
+    </div>
+
+    {% if post.image %}
+    <img src="{{ post.image.url }}" class="w-100">
+    {% elif post.video %}
+    <video controls class="w-100">
+        <source src="{{ post.video.url }}" type="video/mp4">
+    </video>
+    {% endif %}
+
+</div>
+
+<h2>Comments</h2>
+
+<div class="cmt">
+    <h2>Comments</h2>
+
+    <div class="cmt">
+        {% for comment in c %}
+        <div class="post-header">
+            <img src="{{ comment.user.profile.profile_pic.url }}" class="avatar">
+            <strong>{{ comment.user.username }}</strong>
+            <span class="time">{{ comment.created_at }}</span>
+        </div>
+
+        <p>{{ comment.cmt }}</p>
+
+        {% empty %}
+        <p>No comments yet.</p>
+        {% endfor %}
+    </div>
+</div>
+
+<hr>
+
+<h4>Add comment</h4>
+<form method="post">
+    {% csrf_token %}
+    {{ form }}
+    <input type="submit" value="Submit">
+</form>
+
+{% endblock content %}

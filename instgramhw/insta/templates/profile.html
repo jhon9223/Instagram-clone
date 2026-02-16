@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home{% endblock title %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock extra_css %}
+{% block content %}
+<img src="{{user.profile.profile_pic.url}}" width="90px" height="70px" alt="">
+<h2>hi {{ user.username }}</h2>
+<p>{{ user.profile.bio }}</p>
+<a href="{% url 'editprofile' user.id %}" class="btn btn-primary">Edit Profile</a></a>
+<h3>your posts</h3>
+<main class="content">
+
+    {% for p in posts %}
+    <div class="post-card">
+
+        <!-- Post Header -->
+        <div class="post-header">
+            <img src="{{ p.user.profile.profile_pic.url }}" class="avatar">
+            <span class="username">{{ p.user.username }}</span>
+            <span class="time">{{ p.created_at }}</span>
+            {% if p.updated_at %}
+            <span class="time">(edited {{ p.updated_at }})</span>
+            {% endif %}
+        </div>
+
+        <!-- Post Image -->
+        {% if p.image %}
+        <div class="post-image">
+            <img src="{{ p.image.url }}" alt="Post Image">
+        </div>
+        {% endif %}
+
+        <!-- Post Actions -->
+        <div class="post-actions">
+            <i class="bi bi-heart"></i>
+            <a href="{% url 'cmtview' p.id %}">
+                <i class="bi bi-chat"></i>
+            </a>
+            <i class="bi bi-send"></i>
+            <i class="bi bi-bookmark save"></i>
+        </div>
+
+        <!-- Likes -->
+        <div class="post-likes">
+            40 likes
+        </div>
+
+        <!-- Caption -->
+        <div class="post-caption">
+            <b>{{ p.user.username }}</b>
+            {{ p.caption }}
+        </div>
+
+    </div>
+    {% empty %}
+    <p>No posts available.</p>
+    {% endfor %}
+
+</main>
+{% endblock content %}

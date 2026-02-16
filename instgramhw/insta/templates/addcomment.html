@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home{% endblock title %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock extra_css %}
+
+{% block content %}
+<form action="" method="post">
+    {% csrf_token %}
+    {{form}}
+    <input type="submit" value="Submit">
+
+</form>
+{% endblock %}
